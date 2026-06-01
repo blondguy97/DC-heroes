@@ -1,0 +1,87 @@
+.modal-portal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    border: 2px solid #ffd700;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+    color: white;
+    z-index: 10;
+}
+
+.modal-close:hover {
+    color: #ffd700;
+}
+
+.modal-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-title {
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+.modal-real-name {
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+
+.modal-powers ul {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.modal-powers li {
+    margin: 5px 0;
+}
+
+.modal-bio{
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #444;
+    font-style: italic;
+    color: #ffd700;
+}
