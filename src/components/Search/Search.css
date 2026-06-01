@@ -1,0 +1,25 @@
+.search {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.search__title {}
+
+.search__input {
+    background-color: #171e38;
+    padding: 10px 15px;
+    color: #ffd700;
+    border: 2px solid #ffd700;
+    outline: none;
+    font-size: 18px;
+}
+
+.search__input::placeholder {
+    color: #ffd700;
+
+}

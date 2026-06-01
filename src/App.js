@@ -2,20 +2,39 @@ import "./App.css";
 import { Component } from "react";
 import CardList from "./components/CardList/CardList";
 import Modal from "./components/Modal/Modal";
+import Search from "./components/Search/Search";
 
 class App extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      loading: true,
       heroes: [],
       selectedHero: null,
       isModalOpen: false,
+      term: "",
     };
   }
 
-  componentDidMount() {
+  onUpdateSearch = (someTerm) => {
+    this.setState(function () {
+      return {
+        term: someTerm,
+      };
+    });
+  };
 
+  searchHero = (items, term) => {
+    if (term.length === "") {
+      return items;
+    }
+
+
+    return items.filter((item) => {
+      return item.name.toLowerCase().includes(term.toLowerCase())
+    })
+  };
+
+  componentDidMount() {
     fetch("./heroes.json")
       .then((response) => {
         return response.json();
@@ -23,7 +42,6 @@ class App extends Component {
       .then((items) => {
         this.setState(() => {
           return {
-            loading: false,
             heroes: items,
           };
         });
@@ -51,18 +69,21 @@ class App extends Component {
   };
 
   render() {
+    const visibleData = this.searchHero(this.state.heroes, this.state.term)
     return (
       <div className="app">
         <header className="app-header">
           <h1>Герои DC</h1>
           <p>Нажми на карточку героя чтобы узнать больше информации о нем!</p>
         </header>
-        {this.state.loading ? (
-          <p className="app-loading">Идет загрузка...</p>
+
+        <Search value={this.state.value} onUpdateSearch={this.onUpdateSearch}></Search>
+        {visibleData.length === 0 ? (
+          <p className="app-no-character">Такого персонажа нет...</p>
         ) : (
           <CardList
             onCardClick={this.onCardClick}
-            heroCards={this.state.heroes}
+            heroCards={visibleData}
           ></CardList>
         )}
 
